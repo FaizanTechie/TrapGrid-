@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { configured, gameAction, PublicState, supabase } from './lib/supabase'
+import { configured, gameAction, supabase } from './lib/supabase'
+import type { PublicState } from './lib/supabase'
 
 type AuthMode = 'signin' | 'signup'
 
