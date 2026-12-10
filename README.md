@@ -12,7 +12,7 @@ The public browser key is safe to ship with the app. The Supabase service role k
 
 ## Supabase setup
 
-Apply `supabase/migrations/202612100001_trapgrid_core.sql`, then deploy `supabase/functions/trapgrid/index.ts` as the `trapgrid` Edge Function with JWT verification enabled. The function validates the player's Supabase Auth JWT and sends all actions through a single transactional Postgres function. Configure the app with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+Apply the migrations in `supabase/migrations/` in filename order, then deploy `supabase/functions/trapgrid/index.ts` as the `trapgrid` Edge Function with JWT verification enabled. The function validates the player's Supabase Auth JWT and sends all actions through a single transactional Postgres function. Configure the app with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 
 Email/password authentication is enabled through Supabase Auth. If email confirmation is enabled for the project, players confirm their address before signing in.
 
