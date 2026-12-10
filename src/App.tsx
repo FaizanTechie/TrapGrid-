@@ -18,7 +18,6 @@ function App() {
   const [joinCode, setJoinCode] = useState('')
   const [state, setState] = useState<PublicState | null>(null)
   const [traps, setTraps] = useState<number[]>([])
-  const [roomLoading, setRoomLoading] = useState(false)
 
   useEffect(() => {
     if (!supabase) return
@@ -34,9 +33,10 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (!session || !state || !supabase) return
+    const client = supabase
+    if (!session || !state || !client) return
     let live = true
-    const channel = supabase.channel(`match:${state.matchId}`)
+    const channel = client.channel(`match:${state.matchId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'game_public', filter: `match_id=eq.${state.matchId}` }, payload => {
         const next = (payload.new as { state?: PublicState }).state
         if (next && live) setState(next)
@@ -44,7 +44,7 @@ function App() {
     gameAction('state', { matchId: state.matchId }).then(result => {
       if (live && result.state) setState(result.state)
     }).catch(e => { if (live) setError(e.message) })
-    return () => { live = false; supabase.removeChannel(channel) }
+    return () => { live = false; client.removeChannel(channel) }
   }, [session, state?.matchId])
 
   useEffect(() => {
